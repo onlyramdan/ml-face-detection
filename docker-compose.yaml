@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: face_attendance
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5437:5432"
+    restart: unless-stopped
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - deepface_cache:/root/.deepface/weights
+      - ./migrations:/migrations
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/face_attendance
+      - MONGO_URL=mongodb://mongo:mongo@host.docker.internal:27017/hris?authSource=admin
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  deepface_cache:
