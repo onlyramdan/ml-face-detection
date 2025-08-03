@@ -17,13 +17,7 @@ setup-cache:
 
 .PHONY: build
 build:
-	docker buildx build --builder $(BUILDX_BUILDER) \
-		--tag $(IMAGE_NAME) \
-		--build-arg BUILDKIT_INLINE_CACHE=1 \
-		--cache-from=type=local,src=$(CACHE_DIR) \
-		--cache-to=type=local,dest=$(CACHE_DIR),mode=max \
-		--load \
-		.
+	docker compose build
 
 .PHONY: run
 run:

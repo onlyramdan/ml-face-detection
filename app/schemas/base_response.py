@@ -10,5 +10,5 @@ class BaseResponse(GenericModel, Generic[T]):
     data: Optional[T] = None
 
     @classmethod
-    def success(cls, message: str, data: T = None, status: str = "Success"):
+    def success(cls, message: str  = None, data: T = None, status: str = "Success"):
         return cls(status=status, message=message, data=data)

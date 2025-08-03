@@ -9,7 +9,7 @@ class FaceRegister(BaseModel):
     employee_id: UUID
 
 
-class FaceRegisterResponse(BaseModel):
+class FaceResponse(BaseModel):
     id: UUID
     name: str
     employee_id: UUID
